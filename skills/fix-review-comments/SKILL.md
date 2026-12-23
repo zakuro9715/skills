@@ -19,7 +19,14 @@ Build a queue of unresolved inline threads and concrete findings in submitted re
 
 1. Check the finding against the current code, PR diff, and relevant tests. Account for changes since the review. Present its summary, evidence, recommendation to fix or skip, and source URL. Wait for the user's explicit decision on this item before editing or presenting the next finding.
 2. If the user chooses to skip, record the outcome and move to the next item. If the user chooses to fix, verify that the local checkout corresponds to the PR and can be edited without overwriting existing work. Apply the focused change and run relevant checks. If blocked or validation fails, explain what happened and keep the item active.
-3. Present the change, validation results, and the proposed commit message in a fenced code block. Use exactly three lines for the commit message: a one-line English summary, a blank line, and the original review comment or review permalink as a bare URL. Wait for explicit approval of the result before moving to the next item. If the user requests adjustments, keep working on the same item and present the updated result for approval.
+3. Present the change and validation results, then show the proposed commit message in a fenced code block using this template. Replace `commit message` with a one-line English summary and `$url` with the original review comment or review permalink.
+
+   ```text
+   commit message
+   $url
+   ```
+
+   Wait for explicit approval of the result before moving to the next item. If the user requests adjustments, keep working on the same item and present the updated result for approval.
 
 Treat approval as permission to advance the workflow. Creating a commit, pushing, posting a GitHub reply, or resolving a thread requires separate explicit authorization.
 
